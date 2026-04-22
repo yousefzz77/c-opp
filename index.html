@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>C++ OOP Final Examination</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #04060f;
+    --surface: #0b0f1e;
+    --surface2: #0f1628;
+    --border: #1a2340;
+    --border2: #243058;
+    --accent: #4f6ef7;
+    --accent2: #7c5ef7;
+    --text: #dce6ff;
+    --muted: #5a6a8a;
+    --code-bg: #020409;
+    --easy: #22c55e;
+    --easy-med: #84cc16;
+    --medium: #eab308;
+    --med-hard: #f97316;
+    --hard: #ef4444;
+    --vhard: #dc2626;
+    --tricky: #a855f7;
+    --boss: #7c3aed;
+    --out-color: #38bdf8;
+    --err-color: #fb923c;
+    --correct: #22c55e;
+    --correct-bg: rgba(6,78,59,0.15);
+    --correct-border: rgba(34,197,94,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(160deg, #060c20 0%, #0e1340 50%, #060c20 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 44px, rgba(79,110,247,0.04) 44px, rgba(79,110,247,0.04) 45px),
+      repeating-linear-gradient(90deg, transparent, transparent 44px, rgba(79,110,247,0.04) 44px, rgba(79,110,247,0.04) 45px);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(79,110,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .dept-label {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: #818cf8;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .exam-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5vw, 46px);
+    font-weight: 900;
+    color: #f0f4ff;
+    margin-bottom: 6px;
+    text-shadow: 0 0 40px rgba(79,110,247,0.3);
+  }
+  .exam-subtitle {
+    font-size: clamp(11px, 2.5vw, 16px);
+    color: #818cf8;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .meta-row {
+    display: flex; justify-content: center; gap: 28px;
+    flex-wrap: wrap; font-size: 11px; color: var(--muted);
+  }
+  .meta-row span { letter-spacing: 1px; }
+
+  /* ── INSTRUCTIONS ── */
+  .instructions {
+    max-width: 920px; margin: 28px auto; padding: 0 20px;
+  }
+  .instr-box {
+    background: rgba(79,110,247,0.06);
+    border: 1px solid rgba(79,110,247,0.25);
+    border-radius: 8px;
+    padding: 18px 22px;
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: #8a9ab8;
+  }
+  .instr-box strong { color: var(--text); }
+  .instr-title { color: #818cf8; font-weight: 700; font-size: 13px; margin-bottom: 8px; display: block; }
+
+  /* ── QUESTIONS WRAPPER ── */
+  .questions { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    transition: border-color 0.4s;
+    animation: fadeSlide 0.5s ease both;
+  }
+  .q-card.revealed { border-color: rgba(79,110,247,0.4); }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-card:nth-child(1)  { animation-delay: 0.02s }
+  .q-card:nth-child(2)  { animation-delay: 0.04s }
+  .q-card:nth-child(3)  { animation-delay: 0.06s }
+  .q-card:nth-child(4)  { animation-delay: 0.08s }
+  .q-card:nth-child(5)  { animation-delay: 0.10s }
+  .q-card:nth-child(6)  { animation-delay: 0.12s }
+  .q-card:nth-child(7)  { animation-delay: 0.14s }
+  .q-card:nth-child(8)  { animation-delay: 0.16s }
+  .q-card:nth-child(9)  { animation-delay: 0.18s }
+  .q-card:nth-child(10) { animation-delay: 0.20s }
+
+  /* ── CARD HEADER ── */
+  .q-header {
+    background: var(--surface2);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num {
+    background: #111827;
+    color: #f0f4ff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid #1f2d4a;
+  }
+  .badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-out  { background: rgba(56,189,248,0.12); color: var(--out-color); border: 1px solid rgba(56,189,248,0.3); }
+  .badge-err  { background: rgba(251,146,60,0.12); color: var(--err-color); border: 1px solid rgba(251,146,60,0.3); }
+  .badge-diff { border-width: 1px; border-style: solid; }
+  .topics-row { margin-left: auto; display: flex; gap: 5px; flex-wrap: wrap; }
+  .topic-tag {
+    background: rgba(99,102,241,0.08);
+    color: #6d7fc4;
+    border: 1px solid rgba(99,102,241,0.18);
+    padding: 2px 8px; border-radius: 6px; font-size: 9.5px;
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-wrap { padding: 18px 18px 0; }
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid #111827;
+    border-radius: 7px;
+    padding: 16px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.75;
+    overflow-x: auto;
+    white-space: pre;
+    color: #c9d8ff;
+    position: relative;
+  }
+  .code-label {
+    color: #2d3f60;
+    font-size: 10px;
+    margin-bottom: 10px;
+    display: block;
+    letter-spacing: 1px;
+  }
+
+  /* ── ANSWER AREA ── */
+  .answer-wrap { padding: 14px 18px; }
+  .answer-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  textarea {
+    width: 100%;
+    min-height: 96px;
+    background: #080d1a;
+    border: 1px solid #1c2a44;
+    border-radius: 7px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    padding: 12px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    line-height: 1.65;
+  }
+  textarea:focus { border-color: var(--accent); background: #0a1020; }
+  textarea:disabled { background: #060a12; color: #2e3f5a; border-color: #111827; cursor: not-allowed; }
+
+  /* ── BUTTONS ── */
+  .btn-reveal {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    transition: opacity 0.2s, transform 0.15s;
+    margin: 0 18px 18px;
+  }
+  .btn-reveal:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* ── CORRECT ANSWER PANEL ── */
+  .correct-panel {
+    margin: 0 18px 20px;
+    background: var(--correct-bg);
+    border: 1px solid var(--correct-border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    animation: revealAnim 0.35s ease both;
+  }
+  @keyframes revealAnim {
+    from { opacity: 0; transform: scaleY(0.9); transform-origin: top; }
+    to   { opacity: 1; transform: scaleY(1); }
+  }
+  .correct-label {
+    color: var(--correct);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .correct-answer {
+    color: #86efac;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.75;
+    margin-bottom: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .explanation {
+    border-top: 1px solid rgba(34,197,94,0.12);
+    padding-top: 12px;
+    color: #a7f3d0;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+  .expl-label { color: #34d399; font-weight: 700; font-size: 10.5px; letter-spacing: 1px; }
+
+  /* ── SUBMIT ── */
+  .submit-wrap { text-align: center; padding: 24px 20px; }
+  .btn-submit {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 16px 52px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 0 32px rgba(79,70,229,0.35);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 0 48px rgba(79,70,229,0.5); }
+  .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* ── SCORE PANEL ── */
+  .score-panel {
+    max-width: 920px; margin: 0 auto 60px; padding: 0 20px;
+  }
+  .score-box {
+    background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(124,58,237,0.07));
+    border: 2px solid rgba(79,70,229,0.4);
+    border-radius: 14px;
+    padding: 36px;
+    animation: fadeSlide 0.5s ease both;
+  }
+  .score-center { text-align: center; margin-bottom: 30px; }
+  .score-tag { font-size: 11px; color: #818cf8; letter-spacing: 5px; margin-bottom: 8px; }
+  .score-num {
+    font-size: 80px;
+    font-weight: 900;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .score-msg { color: var(--muted); margin-top: 10px; font-size: 13px; }
+  .weak-title {
+    color: #f97316; font-weight: 700;
+    font-size: 11px; letter-spacing: 2px;
+    margin-bottom: 12px; display: block;
+  }
+  .weak-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .weak-tag {
+    background: rgba(249,115,22,0.1);
+    color: #fb923c;
+    border: 1px solid rgba(249,115,22,0.28);
+    padding: 6px 14px; border-radius: 20px; font-size: 11px;
+  }
+  .traps-box {
+    background: rgba(0,0,0,0.25);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .traps-title { color: #a855f7; font-weight: 700; font-size: 11px; letter-spacing: 2px; margin-bottom: 14px; display: block; }
+  .traps-list { list-style: none; }
+  .traps-list li {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 2;
+    padding-left: 14px;
+    position: relative;
+  }
+  .traps-list li::before { content: '›'; position: absolute; left: 0; color: #7c5ef7; }
+  .traps-list li strong { color: var(--text); }
+
+  /* Progress bar */
+  .progress-row { max-width: 920px; margin: 0 auto 10px; padding: 0 20px; }
+  .progress-bar-bg {
+    height: 3px; background: #0d1428; border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px; transition: width 0.4s ease;
+  }
+  .progress-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="dept-label">Faculty of Engineering · Computer Science Department</div>
+    <h1 class="exam-title">C++ Object-Oriented Programming</h1>
+    <p class="exam-subtitle">FINAL EXAMINATION · Output &amp; Error Analysis</p>
+    <div class="meta-row">
+      <span>📋 20 Questions</span>
+      <span>⏱ 90 Minutes</span>
+      <span>🎯 100 Points</span>
+      <span>📅 Spring Semester</span>
+    </div>
+  </div>
+</header>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+  <div class="instr-box">
+    <span class="instr-title">📌 EXAM INSTRUCTIONS</span>
+    • For <strong style="color:#38bdf8">OUTPUT questions</strong>: Write the exact console output, line by line.<br/>
+    • For <strong style="color:#fb923c">ERROR questions</strong>: Identify all errors, explain why, and provide the fix.<br/>
+    • Click <strong style="color:#22c55e">Reveal Answer</strong> after writing your answer to check and compare.<br/>
+    • Click <strong style="color:#a78bfa">Submit Exam</strong> at the bottom to get your score and weak-area analysis.
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-row">
+  <div class="progress-label" id="progress-label">Progress: 0 / 20 answered</div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+</div>
+
+<!-- QUESTIONS -->
+<div class="questions" id="questions-container"></div>
+
+<!-- SUBMIT -->
+<div class="submit-wrap" id="submit-wrap">
+  <button class="btn-submit" onclick="submitExam()">📊 SUBMIT EXAM &amp; GET SCORE</button>
+</div>
+
+<!-- SCORE -->
+<div class="score-panel" id="score-panel" style="display:none"></div>
+
+<script>
+const DIFF_COLORS = {
+  "Easy": "#22c55e",
+  "Easy-Medium": "#84cc16",
+  "Medium": "#eab308",
+  "Medium-Hard": "#f97316",
+  "Hard": "#ef4444",
+  "Very Hard": "#dc2626",
+  "Tricky": "#a855f7",
+  "Tricky (Boss)": "#7c3aed"
+};
+
+const examData = [
+  {
+    id:1, type:"output", difficulty:"Easy",
+    topics:["Constructors & Destructors","Single Inheritance"],
+    code:`#include<iostream>
+using namespace std;
+
+class A {
+public:
+    A() { cout << "A constructed" << endl; }
+    ~A() { cout << "A destroyed" << endl; }
+};
+
+class B : public A {
+public:
+    B() { cout << "B constructed" << endl; }
+    ~B() { cout << "B destroyed" << endl; }
+};
+
+int main() {
+    B obj;
+    return 0;
+}`,
+    answer:`A constructed
+B constructed
+B destroyed
+A destroyed`,
+    explanation:`In inheritance, the BASE class constructor runs FIRST, then the derived. Destructors run in REVERSE order — derived first, then base. This is a guaranteed rule in C++ OOP.`
+  },
+  {
+    id:2, type:"error", difficulty:"Easy",
+    topics:["Setters & Getters","Const Objects"],
+    code:`#include<iostream>
+using namespace std;
+
+class Box {
+    int width;
+public:
+    void setWidth(int w) { width = w; }
+    int getWidth() { return width; }
+};
+
+int main() {
+    const Box b;
+    b.setWidth(10);
+    cout << b.getWidth();
+    return 0;
+}`,
+    answer:`Error: Cannot call non-const member functions on a const object.
+
+Both setWidth() and getWidth() must be declared const to be callable
+on a const object. Additionally, setWidth() modifies state so it
+CANNOT be const — calling it on a const object is inherently illegal.
+
+Fix:
+    int getWidth() const { return width; }
+    // setWidth cannot be called on const object at all`,
+    explanation:`A const object can ONLY call const member functions. getWidth() must be marked const. setWidth() modifies data — it can never be const — so it simply cannot be called on a const object. Both lines are errors.`
+  },
+  {
+    id:3, type:"output", difficulty:"Easy-Medium",
+    topics:["Static Variables"],
+    code:`#include<iostream>
+using namespace std;
+
+class Counter {
+public:
+    static int count;
+    Counter() { count++; }
+    ~Counter() { count--; }
+};
+
+int Counter::count = 0;
+
+int main() {
+    Counter a, b, c;
+    cout << Counter::count << endl;
+    {
+        Counter d;
+        cout << Counter::count << endl;
+    }
+    cout << Counter::count << endl;
+    return 0;
+}`,
+    answer:`3
+4
+3`,
+    explanation:`Static variables are shared across ALL instances. After creating a, b, c: count=3. Inside block, d is created: count=4. When d goes out of scope, destructor fires: count=3. The braces create a local scope forcing d's destructor.`
+  },
+  {
+    id:4, type:"output", difficulty:"Medium",
+    topics:["Function Overloading","Function Overriding","Inheritance"],
+    code:`#include<iostream>
+using namespace std;
+
+class Base {
+public:
+    void show(int x) { cout << "Base int: " << x << endl; }
+    void show(double x) { cout << "Base double: " << x << endl; }
+};
+
+class Derived : public Base {
+public:
+    void show(int x) { cout << "Derived int: " << x << endl; }
+};
+
+int main() {
+    Derived d;
+    d.show(5);
+    d.show(3.14);
+    return 0;
+}`,
+    answer:`Derived int: 5
+Base double: 3.14`,
+    explanation:`Derived overrides show(int). The call d.show(3.14) resolves to Base::show(double) since Derived only defined show(int). Derived inherits Base::show(double) and there is no name-hiding conflict for that overload.`
+  },
+  {
+    id:5, type:"output", difficulty:"Medium",
+    topics:["Virtual Functions","Pointers","Inheritance"],
+    code:`#include<iostream>
+using namespace std;
+
+class Animal {
+public:
+    virtual void sound() { cout << "Animal sound" << endl; }
+    void breathe() { cout << "Animal breathes" << endl; }
+};
+
+class Dog : public Animal {
+public:
+    void sound() { cout << "Woof" << endl; }
+    void breathe() { cout << "Dog breathes" << endl; }
+};
+
+int main() {
+    Animal* ptr = new Dog();
+    ptr->sound();
+    ptr->breathe();
+    delete ptr;
+    return 0;
+}`,
+    answer:`Woof
+Animal breathes`,
+    explanation:`CRITICAL TRAP: sound() is virtual → dynamic dispatch → Dog::sound() is called. breathe() is NOT virtual → static dispatch based on POINTER TYPE (Animal*) → Animal::breathe() is called. This is the most tested OOP trap.`
+  },
+  {
+    id:6, type:"output", difficulty:"Medium",
+    topics:["Operator Overloading"],
+    code:`#include<iostream>
+using namespace std;
+
+class Point {
+    int x, y;
+public:
+    Point(int a, int b) : x(a), y(b) {}
+    Point operator+(const Point& p) {
+        return Point(x + p.x, y + p.y);
+    }
+    void print() { cout << x << "," << y << endl; }
+};
+
+int main() {
+    Point p1(1, 2), p2(3, 4);
+    Point p3 = p1 + p2;
+    p3.print();
+    (p1 + p2).print();
+    return 0;
+}`,
+    answer:`4,6
+4,6`,
+    explanation:`operator+ returns a new Point object (not a reference). Both expressions create Point(1+3, 2+4) = Point(4,6). The second call works because operator+ returns a temporary Point on which .print() is called.`
+  },
+  {
+    id:7, type:"error", difficulty:"Medium-Hard",
+    topics:["Pure Virtual Functions","Inheritance"],
+    code:`#include<iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() = 0;
+    void describe() { cout << "Area: " << area() << endl; }
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double radius) : r(radius) {}
+    double area() { return 3.14 * r * r; }
+};
+
+int main() {
+    Shape s;
+    Shape* ptr = new Circle(5);
+    ptr->describe();
+    delete ptr;
+    return 0;
+}`,
+    answer:`Error: Cannot instantiate abstract class Shape.
+
+Line:  Shape s;  ← ILLEGAL
+Shape has a pure virtual function area() = 0, making it abstract.
+You cannot create objects of abstract classes.
+
+Shape* ptr = new Circle(5); ← LEGAL (pointer to abstract type is fine)
+ptr->describe(); ← LEGAL — calls area() virtually → Circle::area()
+
+Fix: Remove  "Shape s;"`,
+    explanation:`Abstract classes (with at least one pure virtual function) CANNOT be instantiated directly. However, pointers and references to them are perfectly legal and enable polymorphism. The describe() call works because area() resolves via virtual dispatch to Circle::area().`
+  },
+  {
+    id:8, type:"output", difficulty:"Hard",
+    topics:["Multiple Inheritance","Constructors & Destructors"],
+    code:`#include<iostream>
+using namespace std;
+
+class X {
+public:
+    X() { cout << "X" << endl; }
+    ~X() { cout << "~X" << endl; }
+};
+
+class Y {
+public:
+    Y() { cout << "Y" << endl; }
+    ~Y() { cout << "~Y" << endl; }
+};
+
+class Z : public Y, public X {
+public:
+    Z() { cout << "Z" << endl; }
+    ~Z() { cout << "~Z" << endl; }
+};
+
+int main() {
+    Z obj;
+    return 0;
+}`,
+    answer:`Y
+X
+Z
+~Z
+~X
+~Y`,
+    explanation:`Constructor order follows the INHERITANCE LIST ORDER: class Z : public Y, public X — so Y constructs first, then X, then Z. Destructors are EXACTLY REVERSED: ~Z, ~X, ~Y. The order of base classes in the class declaration determines this, not the initializer list.`
+  },
+  {
+    id:9, type:"output", difficulty:"Hard",
+    topics:["Friend Function","Access Specifiers"],
+    code:`#include<iostream>
+using namespace std;
+
+class B;
+
+class A {
+    int x = 10;
+    friend void show(A, B);
+};
+
+class B {
+    int y = 20;
+    friend void show(A, B);
+};
+
+void show(A a, B b) {
+    cout << a.x + b.y << endl;
+}
+
+int main() {
+    A a; B b;
+    show(a, b);
+    return 0;
+}`,
+    answer:`30`,
+    explanation:`show() is a friend of BOTH A and B — this is "function friendly to multiple classes". It can access private members x and y directly. Output is 10 + 20 = 30. This is a valid and common design pattern.`
+  },
+  {
+    id:10, type:"output", difficulty:"Hard",
+    topics:["Class Templates","Class member functions outside class templates"],
+    code:`#include<iostream>
+using namespace std;
+
+template<typename T>
+class Pair {
+    T first, second;
+public:
+    Pair(T a, T b) : first(a), second(b) {}
+    T larger();
+};
+
+template<typename T>
+T Pair<T>::larger() {
+    return (first > second) ? first : second;
+}
+
+int main() {
+    Pair<int> p1(3, 7);
+    Pair<double> p2(4.5, 2.1);
+    cout << p1.larger() << endl;
+    cout << p2.larger() << endl;
+    return 0;
+}`,
+    answer:`7
+4.5`,
+    explanation:`When defining a member function outside a class template, you must write template<typename T> and use Pair<T>::larger(). The template is instantiated separately for int and double. p1.larger() → 7, p2.larger() → 4.5.`
+  },
+  {
+    id:11, type:"error", difficulty:"Hard",
+    topics:["Virtual Functions","Constructors & Destructors","Pointers"],
+    code:`#include<iostream>
+using namespace std;
+
+class Base {
+public:
+    Base() { cout << "Base ctor" << endl; }
+    ~Base() { cout << "Base dtor" << endl; }
+};
+
+class Derived : public Base {
+public:
+    Derived() { cout << "Derived ctor" << endl; }
+    ~Derived() { cout << "Derived dtor" << endl; }
+};
+
+int main() {
+    Base* p = new Derived();
+    delete p;
+    return 0;
+}`,
+    answer:`Code compiles but has UNDEFINED BEHAVIOR / resource leak.
+
+Actual output:
+  Base ctor
+  Derived ctor
+  Base dtor       ← ~Derived is NEVER called!
+
+Error: Base destructor is NOT virtual.
+Deleting through a Base* only calls ~Base(), skipping ~Derived().
+This causes memory/resource leaks.
+
+Fix:
+    virtual ~Base() { cout << "Base dtor" << endl; }
+
+Correct output after fix:
+  Base ctor
+  Derived ctor
+  Derived dtor
+  Base dtor`,
+    explanation:`CRITICAL C++ rule: If a class is used as a base class and objects are deleted through base pointers, the base destructor MUST be virtual. Without it, the derived destructor is never called — undefined behavior per the C++ standard.`
+  },
+  {
+    id:12, type:"output", difficulty:"Hard",
+    topics:["Multilevel Inheritance","Virtual Functions","Pointers"],
+    code:`#include<iostream>
+using namespace std;
+
+class A {
+public:
+    virtual void greet() { cout << "Hello from A" << endl; }
+};
+
+class B : public A {
+public:
+    void greet() { cout << "Hello from B" << endl; }
+};
+
+class C : public B {
+public:
+    void greet() { cout << "Hello from C" << endl; }
+};
+
+int main() {
+    A* p1 = new B();
+    A* p2 = new C();
+    B* p3 = new C();
+    p1->greet();
+    p2->greet();
+    p3->greet();
+    return 0;
+}`,
+    answer:`Hello from B
+Hello from C
+Hello from C`,
+    explanation:`Virtual functions propagate down the hierarchy. A::greet() is virtual so B::greet() and C::greet() are AUTOMATICALLY virtual too. p1→B, p2→C, p3→C. All three use dynamic dispatch. B* pointing to C still calls C::greet() because virtual dispatch uses the actual object type.`
+  },
+  {
+    id:13, type:"output", difficulty:"Very Hard",
+    topics:["Function Templates","Function Overloading"],
+    code:`#include<iostream>
+using namespace std;
+
+template<typename T>
+void display(T x) {
+    cout << "Template: " << x << endl;
+}
+
+void display(int x) {
+    cout << "Non-template: " << x << endl;
+}
+
+int main() {
+    display(42);
+    display(3.14);
+    display<int>(42);
+    return 0;
+}`,
+    answer:`Non-template: 42
+Template: 3.14
+Template: 42`,
+    explanation:`TRAP: When a non-template function exactly matches the call, it takes PRIORITY over the template. display(42) → non-template int version wins. display(3.14) → only template matches double. display<int>(42) → EXPLICIT template instantiation forces the template version even though a non-template exists.`
+  },
+  {
+    id:14, type:"output", difficulty:"Very Hard",
+    topics:["Hierarchical Inheritance","Function Overriding","Virtual Functions"],
+    code:`#include<iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    virtual void move() { cout << "Vehicle moves" << endl; }
+    void fuel() { cout << "Uses fuel" << endl; }
+};
+
+class Car : public Vehicle {
+public:
+    void move() { cout << "Car drives" << endl; }
+    void fuel() { cout << "Uses petrol" << endl; }
+};
+
+class Boat : public Vehicle {
+public:
+    void move() { cout << "Boat sails" << endl; }
+};
+
+int main() {
+    Vehicle* v[2];
+    v[0] = new Car();
+    v[1] = new Boat();
+    for(int i = 0; i < 2; i++) {
+        v[i]->move();
+        v[i]->fuel();
+    }
+    return 0;
+}`,
+    answer:`Car drives
+Uses fuel
+Boat sails
+Uses fuel`,
+    explanation:`move() is virtual → dynamic dispatch → Car drives, Boat sails. fuel() is NOT virtual → static dispatch based on pointer type Vehicle* → "Uses fuel" for BOTH, even though Car defines its own fuel(). This is the non-virtual method trap with arrays of base pointers.`
+  },
+  {
+    id:15, type:"output", difficulty:"Very Hard",
+    topics:["Class templates with multiple parameters","Setters & Getters"],
+    code:`#include<iostream>
+using namespace std;
+
+template<typename K, typename V>
+class Map {
+    K key;
+    V value;
+public:
+    Map(K k, V v) : key(k), value(v) {}
+    K getKey() const { return key; }
+    V getValue() const { return value; }
+    void print() const {
+        cout << key << " -> " << value << endl;
+    }
+};
+
+int main() {
+    Map<string, int> m1("age", 21);
+    Map<int, double> m2(1, 9.99);
+    m1.print();
+    m2.print();
+    cout << m1.getKey() << endl;
+    return 0;
+}`,
+    answer:`age -> 21
+1 -> 9.99
+age`,
+    explanation:`Class templates with two type parameters are instantiated independently for each combination. Map<string,int> and Map<int,double> are two completely different types. getKey() returns K which is string for m1. All three outputs follow straightforwardly.`
+  },
+  {
+    id:16, type:"error", difficulty:"Tricky",
+    topics:["Constant in all its forms","Setters & Getters"],
+    code:`#include<iostream>
+using namespace std;
+
+class Student {
+    int grade;
+public:
+    Student(int g) : grade(g) {}
+    int& getGrade() const { return grade; }
+};
+
+int main() {
+    Student s(90);
+    s.getGrade() = 100;
+    cout << s.getGrade();
+    return 0;
+}`,
+    answer:`Error: Cannot return a non-const reference to a member from a const function.
+
+getGrade() is declared const, meaning it promises not to modify the object.
+Returning int& (non-const reference) to grade would allow the caller
+to modify it — contradicting the const guarantee. Compiler rejects this.
+
+Fix option 1 (read-only getter):
+    int getGrade() const { return grade; }
+
+Fix option 2 (mutable getter, remove const):
+    int& getGrade() { return grade; }`,
+    explanation:`A const member function cannot return a non-const reference to a data member — this would be a backdoor to modify the object. The compiler rejects this. This is a subtle const-correctness trap.`
+  },
+  {
+    id:17, type:"output", difficulty:"Tricky",
+    topics:["Static Variables","Inheritance","Access Specifiers"],
+    code:`#include<iostream>
+using namespace std;
+
+class Base {
+public:
+    static int count;
+    Base() { count++; }
+};
+
+class Derived : public Base {
+public:
+    Derived() { count++; }
+};
+
+int Base::count = 0;
+
+int main() {
+    Base b1, b2;
+    Derived d1;
+    cout << Base::count << endl;
+    cout << Derived::count << endl;
+    return 0;
+}`,
+    answer:`4
+4`,
+    explanation:`MAJOR TRAP: Static members are SHARED — Derived does NOT get its own count. Derived::count and Base::count refer to the SAME variable. b1→1, b2→2, d1 triggers Base ctor (→3) then Derived ctor (→4). Both Base::count and Derived::count print 4.`
+  },
+  {
+    id:18, type:"output", difficulty:"Tricky",
+    topics:["Hybrid Inheritance","Constructors & Destructors","Virtual Functions"],
+    code:`#include<iostream>
+using namespace std;
+
+class A {
+public:
+    A() { cout << "A" << endl; }
+};
+
+class B : virtual public A {
+public:
+    B() { cout << "B" << endl; }
+};
+
+class C : virtual public A {
+public:
+    C() { cout << "C" << endl; }
+};
+
+class D : public B, public C {
+public:
+    D() { cout << "D" << endl; }
+};
+
+int main() {
+    D obj;
+    return 0;
+}`,
+    answer:`A
+B
+C
+D`,
+    explanation:`This is the Diamond Problem solved with virtual inheritance. Without virtual, A would be constructed TWICE. With virtual public A, only ONE copy of A exists. Construction order: virtual base A first, then B, then C, then D. This is the correct solution to diamond inheritance.`
+  },
+  {
+    id:19, type:"error", difficulty:"Tricky",
+    topics:["Friend Class","Access Specifiers"],
+    code:`#include<iostream>
+using namespace std;
+
+class Engine {
+    int horsepower = 500;
+    friend class Car;
+};
+
+class Car {
+public:
+    void show(Engine e) {
+        cout << e.horsepower << endl;
+    }
+};
+
+class Truck : public Car {
+public:
+    void show(Engine e) {
+        cout << e.horsepower << endl;
+    }
+};
+
+int main() {
+    Engine e; Car c; Truck t;
+    c.show(e);
+    t.show(e);
+    return 0;
+}`,
+    answer:`Error in Truck::show() — friendship is NOT inherited.
+
+Car is a friend of Engine.
+Truck inherits from Car but is NOT automatically a friend of Engine.
+Truck::show() tries to access e.horsepower (private) → COMPILATION ERROR.
+
+Car::show(e)  → OK  (Car is explicitly a friend)
+Truck::show(e) → ERROR: 'horsepower' is private
+
+Fix: Either declare Truck as a friend of Engine:
+    friend class Truck;
+or add a public getter to Engine.`,
+    explanation:`FRIENDSHIP IS NOT INHERITED. A class derived from a friend class does NOT gain friend access. Each class must be individually declared as a friend. This is one of the most important C++ rules about friend classes.`
+  },
+  {
+    id:20, type:"output", difficulty:"Tricky (Boss)",
+    topics:["Virtual Functions","Function Templates","Operator Overloading","Pointers"],
+    code:`#include<iostream>
+using namespace std;
+
+class Base {
+public:
+    virtual void print() { cout << "Base" << endl; }
+    void print(int x) { cout << "Base int: " << x << endl; }
+};
+
+class Derived : public Base {
+public:
+    void print() { cout << "Derived" << endl; }
+};
+
+template<typename T>
+void callPrint(T* obj) {
+    obj->print();
+}
+
+int main() {
+    Base* b = new Derived();
+    b->print();
+    b->print(5);
+    callPrint(b);
+    callPrint(new Derived());
+    return 0;
+}`,
+    answer:`Derived
+Base int: 5
+Derived
+Derived`,
+    explanation:`1) b->print() — virtual, b points to Derived → "Derived". 2) b->print(5) — print(int) is NOT virtual and not overridden in Derived → static dispatch → Base::print(int). 3) callPrint(b) — T=Base*, calls b->print() virtual → "Derived". 4) callPrint(new Derived()) — T=Derived*, calls Derived::print() → "Derived". Template instantiates with actual type; virtual dispatch still works through pointer.`
+  }
+];
+
+// ── BUILD DOM ──
+let answeredCount = 0;
+const answered = {};
+
+function updateProgress() {
+  const pct = Math.round((answeredCount / examData.length) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `Progress: ${answeredCount} / ${examData.length} answered`;
+}
+
+function buildExam() {
+  const container = document.getElementById('questions-container');
+  examData.forEach((q, idx) => {
+    const diffColor = DIFF_COLORS[q.difficulty] || '#888';
+    const isOut = q.type === 'output';
+    const typeBadge = isOut
+      ? `<span class="badge badge-out">📺 Output Prediction</span>`
+      : `<span class="badge badge-err">🔍 Error Detection</span>`;
+    const diffBadge = `<span class="badge badge-diff" style="background:${diffColor}22;color:${diffColor};border-color:${diffColor}55">${q.difficulty}</span>`;
+    const topicTags = q.topics.map(t => `<span class="topic-tag">${t}</span>`).join('');
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `card-${q.id}`;
+    card.style.setProperty('animation-delay', (idx * 0.04) + 's');
+    card.style.borderLeftColor = diffColor;
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">Q${q.id}</div>
+        ${typeBadge}
+        ${diffBadge}
+        <div class="topics-row">${topicTags}</div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-block"><span class="code-label">── C++ Code ──────────────────────────────────────</span>${escHtml(q.code)}</div>
+      </div>
+      <div class="answer-wrap">
+        <span class="answer-label">✏️ YOUR ANSWER:</span>
+        <textarea id="ta-${q.id}"
+          placeholder="${isOut ? 'Write the exact output here, line by line...' : 'Describe the error(s), explain why, and provide the fix...'}"
+          oninput="onAnswerInput(${q.id})"></textarea>
+      </div>
+      <button class="btn-reveal" id="btn-${q.id}" onclick="reveal(${q.id})">✅ REVEAL ANSWER</button>
+      <div id="ans-${q.id}" style="display:none"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function onAnswerInput(id) {
+  const ta = document.getElementById(`ta-${id}`);
+  const hasText = ta.value.trim().length > 0;
+  if (hasText && !answered[id]) {
+    answered[id] = true;
+    answeredCount++;
+    updateProgress();
+  } else if (!hasText && answered[id]) {
+    answered[id] = false;
+    answeredCount--;
+    updateProgress();
+  }
+}
+
+function reveal(id) {
+  const q = examData.find(x => x.id === id);
+  const ta = document.getElementById(`ta-${id}`);
+  const btn = document.getElementById(`btn-${id}`);
+  const panel = document.getElementById(`ans-${id}`);
+  const card = document.getElementById(`card-${id}`);
+
+  ta.disabled = true;
+  btn.style.display = 'none';
+  card.classList.add('revealed');
+
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div class="correct-panel">
+      <span class="correct-label">✅ CORRECT ANSWER:</span>
+      <pre class="correct-answer">${escHtml(q.answer)}</pre>
+      <div class="explanation">
+        <span class="expl-label">💡 EXPLANATION: </span>${escHtml(q.explanation)}
+      </div>
+    </div>
+  `;
+
+  if (!answered[id]) {
+    answered[id] = true;
+    answeredCount++;
+    updateProgress();
+  }
+}
+
+function submitExam() {
+  const attempted = examData.filter(q => {
+    const ta = document.getElementById(`ta-${q.id}`);
+    return ta && ta.value.trim().length > 0;
+  });
+  const pct = Math.round((attempted.length / examData.length) * 100);
+
+  // weak areas: topics from unanswered questions
+  const topicMap = {};
+  examData.forEach(q => {
+    const ta = document.getElementById(`ta-${q.id}`);
+    if (!ta || !ta.value.trim()) {
+      q.topics.forEach(t => { topicMap[t] = (topicMap[t] || 0) + 1; });
+    }
+  });
+  const weak = Object.entries(topicMap).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>e[0]);
+
+  const color = pct >= 80 ? '#22c55e' : pct >= 60 ? '#eab308' : '#ef4444';
+  const msg = pct >= 80 ? '🏆 Excellent — Strong OOP Mastery' : pct >= 60 ? '⚡ Good — Some gaps to review' : '📚 Needs Review — Focus on weak areas below';
+
+  const weakHtml = weak.length
+    ? `<span class="weak-title">⚠️ UNANSWERED / WEAK AREAS:</span>
+       <div class="weak-tags">${weak.map(t=>`<span class="weak-tag">${t}</span>`).join('')}</div>`
+    : `<span class="weak-title" style="color:#22c55e">✅ All questions attempted!</span><br/><br/>`;
+
+  const panel = document.getElementById('score-panel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div class="score-box">
+      <div class="score-center">
+        <div class="score-tag">EXAM RESULT</div>
+        <div class="score-num" style="color:${color}">${pct}%</div>
+        <div class="score-msg">${msg}</div>
+      </div>
+      ${weakHtml}
+      <div class="traps-box">
+        <span class="traps-title">🕳️ COMMON EXAM TRAPS COVERED IN THIS TEST:</span>
+        <ul class="traps-list">
+          <li><strong>Virtual vs non-virtual dispatch</strong> — pointer type vs object type determines which function runs.</li>
+          <li><strong>Non-virtual destructor</strong> — deleting via base pointer without virtual dtor causes memory leaks.</li>
+          <li><strong>Constructor/destructor order</strong> — base first, derived last; destructors perfectly reversed.</li>
+          <li><strong>Friendship not inherited</strong> — derived classes of friends do NOT gain friend access.</li>
+          <li><strong>Static members are shared</strong> — Derived::count and Base::count are the SAME variable.</li>
+          <li><strong>Const object restrictions</strong> — only const member functions callable; no non-const ref returns.</li>
+          <li><strong>Template vs non-template priority</strong> — exact-match non-template wins over template.</li>
+          <li><strong>Diamond problem</strong> — virtual inheritance needed to avoid duplicate base construction.</li>
+          <li><strong>Abstract class instantiation</strong> — cannot create objects of classes with pure virtual functions.</li>
+          <li><strong>Name hiding in derived classes</strong> — overriding one overload can affect resolution of others.</li>
+        </ul>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('submit-wrap').style.display = 'none';
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+buildExam();
+</script>
+</body>
+</html>
